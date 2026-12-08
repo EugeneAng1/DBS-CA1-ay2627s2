@@ -8,4 +8,5 @@ Getting Started:
 I have to design the erd, update the sql database for the review comment and update the code for script.js under product\retrieve.
 
 erd connection is to connect from the database.
- 
+
+I have to implement routes and controllers and models so that it can fetch my frontend and backend to run correctly for review, comment and my dashboard.
