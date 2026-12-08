@@ -1,3 +1,5 @@
+-- CREATE DATABASE for Review
+-- DROP TABLES (for clean setup)
 DROP TABLE IF EXISTS review;
 
 CREATE TABLE review (
