@@ -1,7 +1,11 @@
 Getting Started: 
 
 1. index.html for under review is to create
-2.
-3.
-4.
-5.
+2. index.html for under delete is to delete
+3. index.html for update is to update
+4. retrieve all index.html is to retrieve all the thing from the database.
+
+I have to design the erd, update the sql database for the review comment and update the code for script.js under product\retrieve.
+
+erd connection is to connect from the database.
+ 
