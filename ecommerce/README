@@ -10,3 +10,5 @@ I have to design the erd, update the sql database for the review comment and upd
 erd connection is to connect from the database.
 
 I have to implement routes and controllers and models so that it can fetch my frontend and backend to run correctly for review, comment and my dashboard.
+
+After i have created my review for hydromax i need to retrieve all the review that i have created under review/retrive/all then the update review is to update what i want and delete review to delete it.
