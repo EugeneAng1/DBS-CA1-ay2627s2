@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
   <title>Create Review</title>
 </head>
 <body>
@@ -12,15 +13,18 @@
     <div class="fields">
       <div class="field">
         <label for="productId">Product Id</label>
-        </div>
         <input type="number" id="productId" name="productId" />
-           <label for="rating">Rating</label>
-           </div>
-        <input type="number" id="rating" name="rating" min="1" max="5" />
-         <label for="reviewText">Review Text</label>
-         </div>
-          <input type="number" id="rating" name="rating" min="1" max="5" />
       </div>
+      <div class="field">
+        <label for="rating">Rating</label>
+        <input type="number" id="rating" name="rating" min="1" max="5" />
+      </div>
+      <div class="field">
+        <label for="reviewText">Review Text</label>
+        <textarea id="reviewText" name="reviewText" rows="4"></textarea>
+      </div>
+    </div>
+
     <button type="button" id="createBtn">Create</button>
     <div id="message"></div>
   </div>
