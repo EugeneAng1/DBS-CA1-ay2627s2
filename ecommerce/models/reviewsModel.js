@@ -1,21 +1,16 @@
 const { query } = require("../config/database");
 
 async function createReview({ memberId, productId, rating, reviewText }) {
-  // If create_review is a FUNCTION returning a row/value:
   const result = await query(
-    "SELECT * FROM create_review($1, $2, $3, $4)",
-    [memberId, productId, rating, reviewText]
+    "SELECT * FROM create_review($1::int, $2::int, $3::int, $4::text)",
+    [
+      memberId != null ? Number(memberId) : null,
+      productId != null ? Number(productId) : null,
+      rating != null ? Number(rating) : null,
+      reviewText ?? null,
+    ]
   );
   return result.rows[0];
-
-  // If create_review is a STORED PROCEDURE (CALL):
-  // await query("CALL create_review($1, $2, $3, $4)", [
-  //   memberId,
-  //   productId,
-  //   rating,
-  //   reviewText,
-  // ]);
-  // return { success: true };
 }
 
 async function getReviews(memberId) {

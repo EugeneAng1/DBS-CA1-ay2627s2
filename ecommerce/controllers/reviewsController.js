@@ -1,7 +1,15 @@
 const reviewModel = require("../models/reviewsModel"); // adjust to your model filename
 
 function getMemberId(req) {
-  return req.user?.id || req.user?.member_id || req.memberId;
+  return (
+    req.user?.id ||
+    req.user?.member_id ||
+    req.memberId ||
+    req.body?.memberId ||
+    req.body?.member_id ||
+    req.query?.memberId ||
+    req.query?.member_id
+  );
 }
 
 async function createReview(req, res) {
