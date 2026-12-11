@@ -1,5 +1,94 @@
 // TODO: Implement the necessary code to retrieve and
 // display all reviews for a product, along with their comments.
+
+function checkAuth() {
+  const token = localStorage.getItem("token");
+  if (!token) {
+    window.location.href = "/auth/login";
+    return null;
+  }
+
+  const username = localStorage.getItem("username") || "User";
+  document.getElementById("navUsername").textContent = username;
+  return token;
+}
+
+// Block 1: auth check
+document.addEventListener("DOMContentLoaded", () => {
+  const token = checkAuth();
+  if (!token) return;
+});
+
+// Block 2: load and display reviews
+document.addEventListener("DOMContentLoaded", async () => {
+  const token = localStorage.getItem("token");
+  if (!token) return; // block 1 already redirected
+
+  const messageEl = document.getElementById("message");
+  const container = document.getElementById("reviewsContainer");
+
+  try {
+    const response = await fetch("/api/reviews", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      messageEl.textContent = data.message || "Failed to load reviews.";
+      return;
+    }
+
+    const reviews = Array.isArray(data) ? data : data.reviews;
+
+    if (!reviews || reviews.length === 0) {
+      messageEl.textContent = "You have not written any reviews yet.";
+      return;
+    }
+
+    reviews.forEach((review) => container.appendChild(buildReviewCard(review)));
+  } catch (err) {
+    console.error(err);
+    messageEl.textContent = "Something went wrong while loading your reviews.";
+  }
+});
+
+function buildReviewCard(review) {
+  const card = document.createElement("div");
+
+  const heading = document.createElement("h3");
+  heading.textContent = `Review ID: ${review.review_id}`;
+
+  const product = document.createElement("p");
+  product.textContent = `Product Name: ${review.product_name}`;
+
+  const rating = document.createElement("p");
+  rating.textContent =
+    "Rating: " + "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+
+  const text = document.createElement("p");
+  text.textContent = `Review Text: ${review.review_text}`;
+
+  const updated = document.createElement("p");
+  updated.textContent =
+    "Last Updated: " + new Date(review.last_updated).toLocaleString();
+
+  const updateBtn = document.createElement("button");
+  updateBtn.textContent = "Update";
+  updateBtn.addEventListener("click", () => {
+    window.location.href = `/review/update/?reviewId=${review.review_id}`;
+  });
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+  deleteBtn.addEventListener("click", () => {
+    window.location.href = `/review/delete/?reviewId=${review.review_id}`;
+  });
+
+  card.append(heading, product, rating, text, updated, updateBtn, deleteBtn);
+  card.appendChild(document.createElement("hr"));
+  return card;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const token = localStorage.getItem("token");
     if (!token) {
