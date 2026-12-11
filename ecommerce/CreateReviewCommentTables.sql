@@ -20,3 +20,31 @@ CREATE TABLE comment (
     comment_text      TEXT NOT NULL CHECK (btrim(comment_text) <> ''),
     created_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE OR REPLACE FUNCTION create_review(
+    p_member_id INT,
+    p_product_id INT,
+    p_rating INT,
+    p_review_text TEXT
+)
+RETURNS INT AS $$
+DECLARE
+    new_review_id INT;
+BEGIN
+    INSERT INTO review (
+        member_id,
+        product_id,
+        rating,
+        review_text
+    )
+    VALUES (
+        p_member_id,
+        p_product_id,
+        p_rating,
+        p_review_text
+    )
+    RETURNING review_id INTO new_review_id;
+
+    RETURN new_review_id;
+END;
+$$ LANGUAGE plpgsql;

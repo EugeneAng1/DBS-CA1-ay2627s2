@@ -1,30 +1,23 @@
-const reviewModel = require("../models/reviewsModel"); // adjust to your model filename
+const reviewModel = require("../models/reviewsModel"); // must match your actual filename
 
 function getMemberId(req) {
-  return (
-    req.user?.id ||
-    req.user?.member_id ||
-    req.memberId ||
-    req.body?.memberId ||
-    req.body?.member_id ||
-    req.query?.memberId ||
-    req.query?.member_id
-  );
+  return req.user?.id; // must match what verifyToken sets
 }
 
 async function createReview(req, res) {
   try {
     const memberId = getMemberId(req);
-    const { productId, product_id, rating, reviewText, review_text } = req.body;
+    if (!memberId) {
+      return res.status(401).json({ message: "Not authenticated." });
+    }
 
-    const finalProductId = productId ?? product_id;
-    const finalReviewText = reviewText ?? review_text;
+    const { productId, rating, reviewText } = req.body;
 
     const result = await reviewModel.createReview({
       memberId,
-      productId: finalProductId,
+      productId,
       rating,
-      reviewText: finalReviewText,
+      reviewText,
     });
 
     return res.status(201).json({
@@ -33,7 +26,6 @@ async function createReview(req, res) {
     });
   } catch (err) {
     return res.status(400).json({
-      error: err.message || "Failed to create review.",
       message: err.message || "Failed to create review.",
     });
   }
@@ -42,14 +34,15 @@ async function createReview(req, res) {
 async function getReviews(req, res) {
   try {
     const memberId = getMemberId(req);
+    if (!memberId) {
+      return res.status(401).json({ message: "Not authenticated." });
+    }
+
     const reviews = await reviewModel.getReviews(memberId);
 
-    return res.status(200).json({
-      reviews,
-    });
+    return res.status(200).json({ reviews });
   } catch (err) {
     return res.status(400).json({
-      error: err.message || "Failed to retrieve reviews.",
       message: err.message || "Failed to retrieve reviews.",
     });
   }
@@ -58,15 +51,18 @@ async function getReviews(req, res) {
 async function updateReview(req, res) {
   try {
     const memberId = getMemberId(req);
-    const reviewId = Number(req.params.id);
-    const { rating, reviewText, review_text } = req.body;
-    const finalReviewText = reviewText ?? review_text;
+    if (!memberId) {
+      return res.status(401).json({ message: "Not authenticated." });
+    }
+
+    const reviewId = req.params.id; // no Number(): let the database validate it
+    const { rating, reviewText } = req.body;
 
     const result = await reviewModel.updateReview({
       memberId,
       reviewId,
       rating,
-      reviewText: finalReviewText,
+      reviewText,
     });
 
     return res.status(200).json({
@@ -75,7 +71,6 @@ async function updateReview(req, res) {
     });
   } catch (err) {
     return res.status(400).json({
-      error: err.message || "Failed to update review.",
       message: err.message || "Failed to update review.",
     });
   }
@@ -84,7 +79,11 @@ async function updateReview(req, res) {
 async function deleteReview(req, res) {
   try {
     const memberId = getMemberId(req);
-    const reviewId = Number(req.params.id);
+    if (!memberId) {
+      return res.status(401).json({ message: "Not authenticated." });
+    }
+
+    const reviewId = req.params.id; // no Number(): let the database validate it
 
     const result = await reviewModel.deleteReview({
       memberId,
@@ -97,7 +96,6 @@ async function deleteReview(req, res) {
     });
   } catch (err) {
     return res.status(400).json({
-      error: err.message || "Failed to delete review.",
       message: err.message || "Failed to delete review.",
     });
   }
