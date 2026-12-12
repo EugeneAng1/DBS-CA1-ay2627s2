@@ -1,0 +1,15 @@
+.fields {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column; /* label above input */
+}
+
+#reviewText {
+  width: 250px;
+  height: 80px;
+}

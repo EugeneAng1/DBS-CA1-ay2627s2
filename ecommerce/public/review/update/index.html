@@ -4,24 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Update All Members</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <h1>Update Review</h1>
   <div class="card">
     <div class="fields">
-        <div>
-        <label for="productId">Review Id </label>
-        </div>
-        <input type="text" id="productId" name="productId">
-        <label for="productId">Rating</label>
-        <input type="text" id="productId" name="productId">
-        <label for="productId">Review Text</label>
-        <input type="text" id="productId" name="productId">
+      <div class="field">
+        <label for="reviewId">Review Id</label>
+        <input type="text" id="reviewId" name="reviewId">
+      </div>
+      <div class="field">
+        <label for="rating">Rating</label>
+        <select id="rating" name="rating">
+          <option value="">Select rating</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="reviewText">Review Text</label>
+        <textarea id="reviewText" name="reviewText" rows="4" cols="30"></textarea>
+      </div>
     </div>
-    <br>
     <button id="updateBtn">Update</button>
     <div id="message"></div>
   </div>
-   <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
