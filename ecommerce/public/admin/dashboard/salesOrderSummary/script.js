@@ -107,7 +107,31 @@ function resetFilters() {
 // 3. Trigger a file download
 // =============================================================
 function exportCSV() {
-// Optional: Students to implement this function 
+// Optional: Students to implement this function
+  const table = document.querySelector("table");
+  const trs = table.querySelectorAll("tr");
+  const csv = [];
+
+  trs.forEach((tr) => {
+    // skip the "no data" placeholder row
+    if (tr.querySelector(".table-placeholder")) return;
+    const cells = [...tr.querySelectorAll("th, td")].map(
+      (c) => `"${c.innerText.replace(/\s+/g, " ").trim().replace(/"/g, '""')}"`
+    );
+    csv.push(cells.join(","));
+  });
+
+  if (csv.length <= 1) {
+    showMessage(document.getElementById("message"), "No data to export", "error");
+    return;
+  }
+
+  const blob = new Blob([csv.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "sales_order_summary.csv";
+  a.click();
+  URL.revokeObjectURL(a.href); 
 }
 
 function showMessage(el, msg, type) {
