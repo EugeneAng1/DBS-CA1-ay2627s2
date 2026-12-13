@@ -1,5 +1,13 @@
 Getting Started: 
 
+create a new review to name it as create_review
+update an existing review name it as update_review
+delete to delete all the review and name it as delete_review
+retrieve all review name it as get_reviews
+create a new comment create_comment
+for multiple comments name it as get_comments
+delete a single comment name it as delete_comments.
+
 1. index.html for under review is to create
 2. index.html for under delete is to delete
 3. index.html for update is to update
