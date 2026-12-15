@@ -1,13 +1,5 @@
 Getting Started: 
 
-create a new review to name it as create_review
-update an existing review name it as update_review
-delete to delete all the review and name it as delete_review
-retrieve all review name it as get_reviews
-create a new comment create_comment
-for multiple comments name it as get_comments
-delete a single comment name it as delete_comments.
-
 1. index.html for under review is to create
 2. index.html for under delete is to delete
 3. index.html for update is to update
@@ -22,3 +14,16 @@ I have to implement routes and controllers and models so that it can fetch my fr
 After i have created my review for hydromax i need to retrieve all the review that i have created under review/retrive/all then the update review is to update what i want and delete review to delete it.
 
 controllers, middleware and models is to test for the postman test to check if it is working connection from frontend to backend.
+
+For My Backend Code:
+create a new review to name it as create_review
+update an existing review name it as update_review
+delete to delete all the review and name it as delete_review
+retrieve all review name it as get_reviews
+create a new comment create_comment
+for multiple comments name it as get_comments
+delete a single comment name it as delete_comments.
+
+SQL:
+stored procedure
+review and comments as well as dashboard
