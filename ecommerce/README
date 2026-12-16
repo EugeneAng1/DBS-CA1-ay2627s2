@@ -27,3 +27,12 @@ delete a single comment name it as delete_comments.
 SQL:
 stored procedure
 review and comments as well as dashboard
+
+This is the website for create review 
+http://localhost:3000/review/create/
+
+This is the website for update review
+http://localhost:3000/review/update/
+
+This is the website for delete review
+http://localhost:3000/review/delete/
