@@ -1,35 +1,20 @@
 const { query } = require("../config/database");
 
-// Returns an integer, or null if the value isn't a valid whole number.
-// The DB function then rejects null with a proper error message.
-function toIntOrNull(value) {
-  if (value === null || value === undefined || value === "") return null;
-  const n = Number(value);
-  return Number.isInteger(n) ? n : null;
-}
-
-async function createComments({ memberId, productId, rating, reviewText }) {
+async function createComments({ memberId, reviewId, commentText, parentCommentId }) {
   const result = await query(
-    "SELECT * FROM create_review($1::int, $2::int, $3::int, $4::text)",
-    [toIntOrNull(memberId), toIntOrNull(productId), toIntOrNull(rating), reviewText ?? null]
+    "SELECT create_comment($1::int, $2::int, $3::text, $4::int) AS id",
+    [memberId, reviewId, commentText, parentCommentId]
   );
   return result.rows[0];
 }
 
-async function getComments(memberId) {
-  const result = await query(
-    "SELECT * FROM get_reviews($1::int)",
-    [toIntOrNull(memberId)]
-  );
+async function getComments({ reviewId }) {
+  const result = await query("SELECT * FROM get_comments($1::int)", [reviewId]);
   return result.rows;
 }
 
-async function deleteComments({ memberId, reviewId }) {
-  const result = await query(
-    "SELECT * FROM delete_review($1::int, $2::int)",
-    [toIntOrNull(memberId), toIntOrNull(reviewId)]
-  );
-  return result.rows[0];
+async function deleteComments({ memberId, commentId }) {
+  await query("SELECT delete_comment($1::int, $2::int)", [memberId, commentId]);
 }
 
 module.exports = { createComments, getComments, deleteComments };

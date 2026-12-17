@@ -1,9 +1,5 @@
 const commentsModel = require("../models/commentsModel");
 
-function getMemberId(req) {
-  return req.user?.id;
-}
-
 async function createComments(req, res) {
   try {
     const memberId = getMemberId(req);
@@ -34,7 +30,6 @@ async function createComments(req, res) {
 async function getComments(req, res) {
   try {
     const memberId = getMemberId(req); 
-    const reviewId = req.params.reviewId;
 
     const comments = await commentsModel.getComments({ reviewId, memberId });
 
