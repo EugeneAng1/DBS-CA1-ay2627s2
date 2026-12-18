@@ -9,6 +9,7 @@ CREATE TABLE review (
     product_id   INT NOT NULL REFERENCES product(id),
     rating       INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
     review_text  TEXT,
+    created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     last_updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
