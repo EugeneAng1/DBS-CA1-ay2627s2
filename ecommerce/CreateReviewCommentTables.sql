@@ -1,8 +1,10 @@
--- CREATE DATABASE for Review and Comment
--- DROP TABLES (for clean setup)
-DROP TABLE IF EXISTS comment;
-DROP TABLE IF EXISTS review;
+-- DROP EXISTING TABLES
 
+DROP TABLE IF EXISTS review;
+DROP TABLE IF EXISTS comment;
+
+-- CREATE DATABASE (Run separately in psql (postgresql))
+-- CREATE DATABASE for Review and Comment
 CREATE TABLE review (
     review_id    SERIAL PRIMARY KEY,
     member_id    INT NOT NULL REFERENCES member(id),
