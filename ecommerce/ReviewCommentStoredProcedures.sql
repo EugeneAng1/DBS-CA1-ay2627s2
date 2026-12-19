@@ -1,3 +1,4 @@
+-- INSERT into database for review and comments
 INSERT INTO review (
     member_id,
     product_id,
