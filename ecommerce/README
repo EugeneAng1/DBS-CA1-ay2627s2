@@ -1,19 +1,19 @@
 Getting Started: 
 
-1. index.html for under review is to create
-2. index.html for under delete is to delete
-3. index.html for update is to update
-4. retrieve all index.html is to retrieve all the thing from the database.
+Frontend Page:
+
+1. Create Review index.html for under review
+2. Delete Review index.html for under delete is to delete
+3. Update review index.html for update
+4. Retrieve All review index.html is to retrieve all the review that i created from the database.
 
 I have to design the erd, update the sql database for the review comment and update the code for script.js under product\retrieve.
 
-erd connection is to connect from the database.
+for .env connection is to connect from the database.
 
 I have to implement routes and controllers and models so that it can fetch my frontend and backend to run correctly for review, comment and my dashboard.
 
 After i have created my review for hydromax i need to retrieve all the review that i have created under review/retrive/all then the update review is to update what i want and delete review to delete it.
-
-controllers, middleware and models is to test for the postman test to check if it is working connection from frontend to backend.
 
 For My Backend Code:
 create a new review to name it as create_review
@@ -24,15 +24,19 @@ create a new comment create_comment
 for multiple comments name it as get_comments
 delete a single comment name it as delete_comments.
 
+controllers, middleware and models is to test for the postman test to check if it is working connection from frontend to backend.
+
 SQL:
 stored procedure
 review and comments as well as dashboard
 
+HTML Website:
+
 This is the website for create review 
-http://localhost:3000/review/create/
+**Create Review:** http://localhost:3000/review/create/
 
 This is the website for update review
-http://localhost:3000/review/update/
+**Update Review:** http://localhost:3000/review/update/
 
 This is the website for delete review
-http://localhost:3000/review/delete/
+**Delete Review:** http://localhost:3000/review/delete/
