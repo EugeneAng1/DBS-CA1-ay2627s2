@@ -7,7 +7,9 @@ Frontend Page:
 3. Update review index.html for update
 4. Retrieve All review index.html is to retrieve all the review that i created from the database.
 
-I have to design the erd, update the sql database for the review comment and update the code for script.js under product\retrieve.
+I have to design the erd, update the sql database for the review and comment.
+
+I have to update javascript for create script.js, delete script.js, retrieve\all script.js and update script.js
 
 for .env connection is to connect from the database.
 
@@ -27,7 +29,7 @@ delete a single comment name it as delete_comments.
 controllers, middleware and models is to test for the postman test to check if it is working connection from frontend to backend.
 
 SQL:
-stored procedure
+stored procedure validation and error handling should be performed
 review and comments as well as dashboard
 
 HTML Website:
