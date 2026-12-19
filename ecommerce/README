@@ -42,3 +42,6 @@ This is the website for update review
 
 This is the website for delete review
 **Delete Review:** http://localhost:3000/review/delete/
+
+For this 
+http://localhost:3000/product/retrieve/ this is to retrieve single product
