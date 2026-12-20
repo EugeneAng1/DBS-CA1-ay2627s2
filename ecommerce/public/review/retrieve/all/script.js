@@ -9,7 +9,8 @@ function checkAuth() {
   }
 
   const username = localStorage.getItem("username") || "User";
-  document.getElementById("navUsername").textContent = username;
+  const navUsername = document.getElementById("navUsername");
+  if (navUsername) navUsername.textContent = username;
   return token;
 }
 
