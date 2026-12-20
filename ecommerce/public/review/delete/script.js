@@ -1,14 +1,24 @@
 // TODO: Implement the code to delete a review and its associated comments
 document.addEventListener("DOMContentLoaded", () => {
   const token = localStorage.getItem("token");
+  if (!token) {
+    window.location.href = "/auth/login";
+    return;
+  }
+
+  const navUsername = document.getElementById("navUsername");
+  if (navUsername) {
+    navUsername.textContent = localStorage.getItem("username") || "User";
+  }
 
   const reviewIdInput = document.getElementById("reviewId");
   const deleteBtn = document.getElementById("deleteBtn");
   const message = document.getElementById("message");
 
-  // Prefill from the retrieve-all page: /review/delete/?reviewId=6
   const params = new URLSearchParams(window.location.search);
-  if (params.get("reviewId")) reviewIdInput.value = params.get("reviewId");
+  if (params.get("reviewId")) {
+    reviewIdInput.value = params.get("reviewId");
+  }
 
   function showMessage(text, isError = false) {
     message.textContent = text;
@@ -37,7 +47,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.message || `Request failed (${response.status})`);
+      if (!response.ok) {
+        throw new Error(data.message || `Request failed (${response.status})`);
+      }
 
       showMessage(data.message || "Review deleted successfully.");
       reviewIdInput.value = "";
