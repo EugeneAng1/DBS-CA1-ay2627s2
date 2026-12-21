@@ -37,6 +37,31 @@ function formatDate(date) {
 // =============================================================
 async function loadSummary() {
 // TODO: Students to implement this function  
+const val = (id) => document.getElementById(id).value;
+  const message = document.getElementById("message");
+  const params = new URLSearchParams({
+    startDate: val("startDate"),
+    endDate: val("endDate"),
+    productType: val("productCategory"),
+    gender: val("genderFilter"),
+    status: val("statusFilter"),
+    sort: val("sortBy") === "order_date" ? "date_desc" : val("sortBy"),
+  });
+
+  try {
+    const res = await fetch(`/api/dashboard/salesOrderSummary?${params}`, {
+      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || "Failed to load data");
+
+    message.className = "message hidden";
+    renderTable(data.rows);
+    updateStatCards(data.totals);
+  } catch (err) {
+    clearTable();
+    showMessage(message, err.message, "error");
+  }
 }
 
 // =============================================================
@@ -48,6 +73,24 @@ async function loadSummary() {
 // =============================================================
 function renderTable(rows) {
 // TODO: Students to implement this function
+ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const money = (n) => `S$${Number(n).toFixed(2)}`;
+  const genders = { M: "Male", F: "Female" };
+
+  document.getElementById("resultCount").textContent = `${rows.length} records found`;
+  document.getElementById("summaryTableBody").innerHTML = rows.map((r) => `
+    <tr>
+      <td>#${r.order_id}</td>
+      <td>${new Date(r.order_date).toLocaleDateString("en-SG")}</td>
+      <td>${esc(r.customer_name)}</td>
+      <td>${esc(genders[r.gender] || r.gender)}</td>
+      <td>${esc(r.product_name)}</td>
+      <td>${esc(r.category)}</td>
+      <td>${r.total_quantity}</td>
+      <td>${money(r.unit_price)}</td>
+      <td>${money(r.total_amount)}</td>
+      <td>${esc(r.status)}</td>
+    </tr>`).join("") || `<tr><td colspan="10" class="table-placeholder">No records found</td></tr>`;
 }
 
 // =============================================================
@@ -60,6 +103,11 @@ function renderTable(rows) {
 // =============================================================
 function updateStatCards(rows) {
 // TODO: Students to implement this function
+ const set = (id, value) => (document.getElementById(id).textContent = value);
+  set("statTotalOrders", t ? t.total_orders : 0);
+  set("statTotalRevenue", `S$${Number(t?.total_amount || 0).toFixed(2)}`);
+  set("statTotalCustomers", t ? t.total_customers : 0);
+  set("statAvgOrder", `S$${Number(t?.avg_order_value || 0).toFixed(2)}`);
 }
 
 function clearTable() {
