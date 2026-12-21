@@ -50,4 +50,27 @@ BEGIN
 
     RETURN new_review_id;
 END;
+
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION update_review(
+    p_review_id INT,
+    p_member_id INT,
+    p_rating INT,
+    p_review_text TEXT
+)
+RETURNS VOID AS $$
+BEGIN
+    UPDATE review
+    SET
+        rating = p_rating,
+        review_text = p_review_text,
+        last_updated = CURRENT_TIMESTAMP
+    WHERE review_id = p_review_id
+      AND member_id = p_member_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Review not found or unauthorised.';
+    END IF;
+END;
 $$ LANGUAGE plpgsql;
