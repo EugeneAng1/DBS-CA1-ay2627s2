@@ -103,11 +103,11 @@ function renderTable(rows) {
 // =============================================================
 function updateStatCards(rows) {
 // TODO: Students to implement this function
- const set = (id, value) => (document.getElementById(id).textContent = value);
-  set("statTotalOrders", t ? t.total_orders : 0);
-  set("statTotalRevenue", `S$${Number(t?.total_amount || 0).toFixed(2)}`);
-  set("statTotalCustomers", t ? t.total_customers : 0);
-  set("statAvgOrder", `S$${Number(t?.avg_order_value || 0).toFixed(2)}`);
+  const set = (id, value) => (document.getElementById(id).textContent = value);
+  set("statTotalOrders", rows ? rows.total_orders : 0);
+  set("statTotalRevenue", `S$${Number(rows?.total_amount || 0).toFixed(2)}`);
+  set("statTotalCustomers", rows ? rows.total_customers : 0);
+  set("statAvgOrder", `S$${Number(rows?.avg_order_value || 0).toFixed(2)}`);
 }
 
 function clearTable() {

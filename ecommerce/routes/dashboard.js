@@ -3,5 +3,13 @@ const router = express.Router();
 const dashboardController = require("../controllers/dashboardController");
 const { verifyToken } = require("../middleware/auth");
 
-router.get("/", verifyToken, dashboardController.getDashboard);
+function requireAdmin(req, res, next) {
+  const role = req.user?.role ?? res.locals.role;
+  if (Number(role) !== 1) {
+    return res.status(403).json({ message: "Admins only." });
+  }
+  next();
+}
+
+router.get("/salesOrderSummary", verifyToken, requireAdmin, dashboardController.getDashboard);
 module.exports = router;
