@@ -50,3 +50,5 @@ http://localhost:3000/product/retrieve/ this is to retrieve single product
 
 summarise of products should be found under here 
 admin/dashboard/salesOrderSummary/ and export it in csv in the excel sheet
+
+For dashboard, you need to filter the date from 01/01/2020 to 12/31/2026
