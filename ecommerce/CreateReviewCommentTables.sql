@@ -1,7 +1,7 @@
 -- DROP EXISTING TABLES
 
-DROP TABLE IF EXISTS review;
 DROP TABLE IF EXISTS comment;
+DROP TABLE IF EXISTS review;
 
 -- CREATE DATABASE (Run separately in psql (postgresql))
 -- CREATE DATABASE for Review and Comment
