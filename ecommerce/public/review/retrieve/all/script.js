@@ -61,6 +61,7 @@ function buildReviewCard(review) {
 
   const heading = document.createElement("h3");
   heading.textContent = `Review ID: ${id}`;
+  heading.style.textDecoration = "underline";
 
   const product = document.createElement("p");
   product.textContent = `Product Name: ${productName}`;
