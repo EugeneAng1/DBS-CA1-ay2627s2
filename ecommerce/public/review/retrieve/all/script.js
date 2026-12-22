@@ -75,7 +75,7 @@ function buildReviewCard(review) {
 
   const updated = document.createElement("p");
   updated.textContent =
-    "Last Updated: " + new Date(lastUpdated).toLocaleString();
+    "Last Updated: " 
 
   const updateBtn = document.createElement("button");
   updateBtn.textContent = "Update";
