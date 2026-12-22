@@ -90,8 +90,6 @@ function buildReviewCard(review) {
 
   card.append(heading, product, rating, text, updated, updateBtn, deleteBtn);
 
-  card.append(JSON.stringify(review));
-
   card.appendChild(document.createElement("hr"));
   return card;
 }
