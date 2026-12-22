@@ -1,6 +1,5 @@
 // TODO: Implement the necessary code to retrieve and
 // display all reviews for a product, along with their comments.
-
 function checkAuth() {
   const token = localStorage.getItem("token");
   if (!token) {
@@ -14,16 +13,14 @@ function checkAuth() {
   return token;
 }
 
-// Block 1: auth check
 document.addEventListener("DOMContentLoaded", () => {
   const token = checkAuth();
   if (!token) return;
 });
 
-// Block 2: load and display reviews
 document.addEventListener("DOMContentLoaded", async () => {
   const token = localStorage.getItem("token");
-  if (!token) return; // block 1 already redirected
+  if (!token) return; 
 
   const messageEl = document.getElementById("message");
   const container = document.getElementById("reviewsContainer");
@@ -54,38 +51,47 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 function buildReviewCard(review) {
+  const id = review.reviewId ?? review.reviewID ?? review.reviewid ?? review.review_id ?? review.id;
+  const productName = review.productName ?? review.productname ?? review.product_name ?? review.name;
+  const reviewText = review.reviewText ?? review.reviewtext ?? review.review_text ?? review.comment;
+  const lastUpdated = review.lastUpdated ?? review.lastupdated ?? review.last_updated ??
+    review.updatedAt ?? review.updated_at;
+
   const card = document.createElement("div");
 
   const heading = document.createElement("h3");
-  heading.textContent = `Review ID: ${review.review_id}`;
+  heading.textContent = `Review ID: ${id}`;
 
   const product = document.createElement("p");
-  product.textContent = `Product Name: ${review.product_name}`;
+  product.textContent = `Product Name: ${productName}`;
 
   const rating = document.createElement("p");
   rating.textContent =
     "Rating: " + "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
 
   const text = document.createElement("p");
-  text.textContent = `Review Text: ${review.review_text}`;
+  text.textContent = `Review Text: ${reviewText}`;
 
   const updated = document.createElement("p");
   updated.textContent =
-    "Last Updated: " + new Date(review.last_updated).toLocaleString();
+    "Last Updated: " + new Date(lastUpdated).toLocaleString();
 
   const updateBtn = document.createElement("button");
   updateBtn.textContent = "Update";
   updateBtn.addEventListener("click", () => {
-    window.location.href = `/review/update/?reviewId=${review.review_id}`;
+    window.location.href = `/review/update/?reviewId=${id}`;
   });
 
   const deleteBtn = document.createElement("button");
   deleteBtn.textContent = "Delete";
   deleteBtn.addEventListener("click", () => {
-    window.location.href = `/review/delete/?reviewId=${review.review_id}`;
+    window.location.href = `/review/delete/?reviewId=${id}`;
   });
 
   card.append(heading, product, rating, text, updated, updateBtn, deleteBtn);
+
+  card.append(JSON.stringify(review));
+
   card.appendChild(document.createElement("hr"));
   return card;
 }
