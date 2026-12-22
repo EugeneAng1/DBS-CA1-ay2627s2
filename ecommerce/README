@@ -30,6 +30,8 @@ delete a single comment name it as delete_comments.
 
 controllers, middleware and models is to test for the postman test to check if it is working connection from frontend to backend.
 
+for the comments part you need to add in the comments section under the retrieve single product page so for comment backend u can create and delete comment and frontend u just type inside the box 
+
 SQL:
 stored procedure validation and error handling should be performed
 review and comments as well as dashboard
