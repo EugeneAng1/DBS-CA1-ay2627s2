@@ -18,7 +18,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/api/auth", authRoutes);
 app.use("/api/product", productRoutes);
 app.use("/api/reviews", reviewRoutes); 
-app.use("/api/comments", commentRoutes);
+app.use("/api/comment", commentRoutes);
 app.use("/api/dashboard", dashboardRoutes)
 
 // Serve HTML pages
