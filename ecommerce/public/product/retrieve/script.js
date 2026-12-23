@@ -21,28 +21,27 @@ document.addEventListener("DOMContentLoaded", () => {
 // =============================================================
 function createComment(reviewId) {
   // TODO: Students to implement this function
-  // 1. Read the comment text
-  const input = document.getElementById(`comment-input-${reviewId}`);
+const input = document.getElementById(`comment-input-${reviewId}`);
   const commentText = input.value.trim();
   if (!commentText) {
     alert("Please enter a comment.");
     return;
   }
 
-  // 2. Send the POST request
   fetch("/api/comment/create", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
     body: JSON.stringify({ reviewId, commentText }),
   })
     .then((response) => {
       if (!response.ok) throw new Error(`Status ${response.status}`);
-      // 3. Success message
       alert("Comment posted!");
       location.reload();
     })
     .catch((error) => {
-      // 3. Error message
       console.error(error);
       alert("Could not post comment.");
     });
@@ -57,23 +56,22 @@ function createComment(reviewId) {
 // =============================================================
 function deleteComment(commentId) {
   // TODO: Students to implement this function
-  // 1. The comment ID is passed in by the Delete button
-  if (!confirm("Delete this comment?")) return;
+ if (!confirm("Delete this comment?")) return;
 
-  // 2. Send the DELETE request
   fetch("/api/comment/delete", {
     method: "DELETE",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
     body: JSON.stringify({ commentId }),
   })
     .then((response) => {
       if (!response.ok) throw new Error(`Status ${response.status}`);
-      // 3. Success message
       alert("Comment deleted!");
       location.reload();
     })
     .catch((error) => {
-      // 3. Error message
       console.error(error);
       alert("Could not delete comment.");
     });
