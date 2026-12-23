@@ -69,7 +69,7 @@ async function getComments(req, res) {
 // Delete Comment
 async function deleteComments(req, res) {
   try {
-    const commentId = Number(req.params.commentId);
+    const commentId = Number(req.body.commentId);
 
     if (!Number.isInteger(commentId) || commentId <= 0) {
       return res.status(400).json({
