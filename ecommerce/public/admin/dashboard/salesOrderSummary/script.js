@@ -80,15 +80,15 @@ function renderTable(rows) {
   document.getElementById("resultCount").textContent = `${rows.length} records found`;
   document.getElementById("summaryTableBody").innerHTML = rows.map((r) => `
     <tr>
-      <td>#${r.order_id}</td>
+      <td>#${r.orderId}</td>
       <td>${new Date(r.order_date).toLocaleDateString("en-SG")}</td>
-      <td>${esc(r.customer_name)}</td>
+      <td>${esc(r.customerName)}</td>
       <td>${esc(genders[r.gender] || r.gender)}</td>
-      <td>${esc(r.product_name)}</td>
+      <td>${esc(r.productName)}</td>
       <td>${esc(r.category)}</td>
-      <td>${r.total_quantity}</td>
-      <td>${money(r.unit_price)}</td>
-      <td>${money(r.total_amount)}</td>
+      <td>${r.totalQuantity}</td>
+      <td>${money(r.unitPrice)}</td>
+      <td>${money(r.totalAmount)}</td>
       <td>${esc(r.status)}</td>
     </tr>`).join("") || `<tr><td colspan="10" class="table-placeholder">No records found</td></tr>`;
 }
