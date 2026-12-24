@@ -10,6 +10,77 @@
     <a href="/product/retrieve/">← All products</a>
     <div id="content">Loading...</div>
   </main>
-  
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const token = localStorage.getItem("token");
+const headers = { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
+
+const esc = (t) => {
+  const d = document.createElement("div");
+  d.textContent = t ?? "";
+  return d.innerHTML;
+};
+
+async function load() {
+  if (!token) return (location.href = "/auth/login");
+  try {
+    const list = await (await fetch("/api/product/retrieve/all", { headers })).json();
+    const p = list.products.find((x) => x.id == id);
+    if (!p) throw new Error("Product not found.");
+
+    document.getElementById("content").innerHTML = `
+      <h1>${esc(p.name)}</h1>
+      <p>${esc(p.description)}</p>
+      <p>S$${parseFloat(p.unitPrice).toFixed(2)}</p>
+      <h2>Reviews</h2>
+      <div id="reviews">Loading reviews...</div>`;
+
+    loadReviews();
+  } catch (err) {
+    document.getElementById("content").textContent = err.message;
+  }
+}
+
+async function loadReviews() {
+  const box = document.getElementById("reviews");
+  try {
+    // CHECK: this URL and the field names below are guesses
+    const res = await fetch(`/api/review/retrieve/product/${encodeURIComponent(id)}`, { headers });
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+
+    box.innerHTML = (data.reviews || []).map((r) => `
+      <div>
+        <p><strong>${r.rating}★</strong> ${esc(r.reviewText)}</p>
+        ${(r.comments || []).map((c) => `
+          <p style="margin-left:24px">↳ ${esc(c.commentText)}
+            <button onclick="deleteComment(${c.id})">Delete</button></p>`).join("")}
+        <input id="comment-input-${r.id}" placeholder="Write a comment">
+        <button onclick="createComment(${r.id})">Post</button>
+        <hr>
+      </div>`).join("") || "No reviews yet.";
+  } catch {
+    box.textContent = "Could not load reviews.";
+  }
+}
+
+async function send(url, method, body) {
+  const res = await fetch(url, { method, headers, body: JSON.stringify(body) });
+  if (res.ok) loadReviews();
+  else alert("Request failed: " + res.status);
+}
+
+function createComment(reviewId) {
+  const commentText = document.getElementById(`comment-input-${reviewId}`).value.trim();
+  if (commentText) send("/api/comment/create", "POST", { reviewId, commentText });
+}
+
+function deleteComment(commentId) {
+  if (confirm("Delete this comment?")) send("/api/comment/delete", "DELETE", { commentId });
+}
+
+load();
+</script>
+
 </body>
 </html>
