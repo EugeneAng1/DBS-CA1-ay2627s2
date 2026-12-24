@@ -2,39 +2,39 @@ Getting Started:
 
 Frontend Page:
 
-1. Create Review index.html for under review
-2. Delete Review index.html for under delete is to delete
-3. Update review index.html for update
-4. Retrieve All review index.html is to retrieve all the review that i created from the database.
+1. Create Review index.html for review.
+2. Delete Review index.html for delete is to delete.
+3. Update Review index.html for update.
+4. Retrieve All Review index.html is to retrieve all the Review that I created from the database.
 
 I have to design the erd, update the sql database for the review and comment.
 
-I have to update javascript for create script.js, delete script.js, retrieve\all script.js and update script.js
+I have to update javascript for create script.js, delete script.js, retrieve\all script.js and update script.js.
 
-I need to implement the comment box to put under the http://localhost:3000/product/retrieve/.
-
-for .env connection is to connect from the database.
+For .env connection is to connect from the database.
 
 I have to implement routes and controllers and models so that it can fetch my frontend and backend to run correctly for review, comment and my dashboard.
 
-After i have created my review for hydromax i need to retrieve all the review that i have created under review/retrive/all then the update review is to update what i want and delete review to delete it.
+After I have created my review for hydromax i need to retrieve all the review that i have created under review/retrive/all then the update review is to update what i want and delete review to delete it.
 
 For My Backend Code:
-create a new review to name it as create_review
-update an existing review name it as update_review
-delete to delete all the review and name it as delete_review
-retrieve all review name it as get_reviews
-create a new comment create_comment
-for multiple comments name it as get_comments
+create a new review to name it as create_review.
+update an existing review name it as update_review.
+delete to delete all the review and name it as delete_review.
+retrieve all review name it as get_reviews.
+create a new comment create_comment.
+for multiple comments name it as get_comments.
 delete a single comment name it as delete_comments.
 
-controllers, middleware and models is to test for the postman test to check if it is working connection from frontend to backend.
+Controllers, middleware and models is to test for the postman test to check if it is working connection from backend to frontend.
 
-for the comments part you need to add in the comments section under the retrieve single product page so for comment backend u can create and delete comment and frontend u just type inside the box 
+For the comments part, you need to add in the comments section under the retrieve single product page so for comment backend you can create and delete comment and frontend you can type inside the box 
 
 SQL:
 stored procedure validation and error handling should be performed
 review and comments as well as dashboard
+
+I need to implement the comment box to put under the http://localhost:3000/product/retrieve/.
 
 This is the link for product retrieve single.html: 
 
@@ -42,19 +42,18 @@ http://localhost:3000/product/retrieve/single.html?id=5
 
 HTML Website:
 
-This is the website for create review 
+This is the website for create review: 
 **Create Review:** http://localhost:3000/review/create/
 
-This is the website for update review
+This is the website for update review:
 **Update Review:** http://localhost:3000/review/update/
 
-This is the website for delete review
+This is the website for delete review:
 **Delete Review:** http://localhost:3000/review/delete/
 
-For this 
-http://localhost:3000/product/retrieve/ this is to retrieve single product
+For dashboard, you need to filter the date from 01/01/2020 to 12/31/2026.
 
 summarise of products should be found under here 
 admin/dashboard/salesOrderSummary/ and export it in csv in the excel sheet
 
-For dashboard, you need to filter the date from 01/01/2020 to 12/31/2026
+POSTMAN Test:
