@@ -59,7 +59,7 @@ async function loadReviews() {
   try {
     // CHECK: this URL and the field names below are guesses
     const res = await fetch(`/api/review/retrieve/product/${encodeURIComponent(id)}`, { headers });
-    if (!res.ok) throw new Error();
+    if (!res.ok) throw new Error(res.status + " " + res.url);
     const data = await res.json();
 
     box.innerHTML = (data.reviews || []).map((r) => `
@@ -73,7 +73,7 @@ async function loadReviews() {
         <hr>
       </div>`).join("") || "No reviews yet.";
   } catch {
-    box.textContent = "Could not load reviews.";
+    box.textContent = "Could not load reviews: " + err.message;
   }
 }
 
