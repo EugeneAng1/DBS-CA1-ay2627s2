@@ -31,11 +31,22 @@ async function load() {
     if (!p) throw new Error("Product not found.");
 
     document.getElementById("content").innerHTML = `
-      <h1>${esc(p.name)}</h1>
-      <p>${esc(p.description)}</p>
-      <p>S$${parseFloat(p.unitPrice).toFixed(2)}</p>
-      <h2>Reviews</h2>
-      <div id="reviews">Loading reviews...</div>`;
+  <table border="1" style="width:100%; text-align:left;">
+    <tr>
+      <th>Name</th><th>Description</th><th>Unit Price</th><th>Country</th>
+      <th>Product Type</th><th>Image</th><th>Manufactured On</th>
+    </tr>
+    <tr>
+      <td>${esc(p.name)}</td>
+      <td>${esc(p.description)}</td>
+      <td>S$${parseFloat(p.unitPrice).toFixed(2)}</td>
+      <td>${esc(p.country)}</td>
+      <td>${esc(p.productType)}</td>
+      <td><img src="${esc(p.imageUrl).replace(/"/g, "&quot;")}" alt="Product image" width="100"></td>
+      <td>${p.manufacturedOn ? esc(new Date(p.manufacturedOn).toLocaleString()) : "-"}</td>
+    </tr>
+  </table>
+  <div id="reviews">Loading reviews...</div>`;
 
     loadReviews();
   } catch (err) {
