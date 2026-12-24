@@ -36,6 +36,10 @@ SQL:
 stored procedure validation and error handling should be performed
 review and comments as well as dashboard
 
+This is the link for product retrieve single.html: 
+
+http://localhost:3000/product/retrieve/single.html?id=5
+
 HTML Website:
 
 This is the website for create review 
