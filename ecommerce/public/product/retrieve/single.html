@@ -66,16 +66,15 @@ async function loadReviews() {
       const stars = Math.min(5, Math.max(0, Number(r.rating) || 0));
       const updated = r.lastUpdated ?? r.updatedAt ?? r.updated_at ?? r.createdAt;
       return `
-      <div>
+      <div style="text-align:center">
+        <h1>Reviews For this Product</h1>
         <p>Rating: ${"★".repeat(stars)}${"☆".repeat(5 - stars)}</p>
         <p>Review Text: ${esc(r.reviewText)}</p>
         <p>Last Updated: ${updated ? esc(new Date(updated).toLocaleString()) : "-"}</p>
         ${(r.comments || []).map((c) => `
           <p style="margin-left:24px">↳ ${esc(c.commentText)}
             <button onclick="deleteComment(${c.id})">Delete</button></p>`).join("")}
-        <input id="comment-input-${r.id}" placeholder="Write a comment">
-        <button onclick="createComment(${r.id})">Post</button>
-        <hr>
+        <input id="comment-input-${r.id}" placeholder="Comments">
       </div>`;
     }).join("") || "No reviews yet.";
   } catch (err) {
