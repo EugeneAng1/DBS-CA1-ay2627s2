@@ -81,7 +81,7 @@ function renderTable(rows) {
   document.getElementById("summaryTableBody").innerHTML = rows.map((r) => `
     <tr>
       <td>#${r.orderId}</td>
-      <td>${new Date(r.order_date).toLocaleDateString("en-SG")}</td>
+      <td>${r.orderDateText || "–"}</td>
       <td>${esc(r.customerName)}</td>
       <td>${esc(genders[r.gender] || r.gender)}</td>
       <td>${esc(r.productName)}</td>
