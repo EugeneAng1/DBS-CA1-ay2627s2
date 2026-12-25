@@ -6,8 +6,13 @@ const toIntOrNull = (v) => {
 };
 
 async function getReviews(memberId) {
-  const r = await query("SELECT * FROM get_reviews($1::int)", [toIntOrNull(memberId)]);
-  return r.rows;
+  const r = await query(
+    "SELECT to_jsonb(t) AS data FROM get_reviews($1::int) AS t",
+    [toIntOrNull(memberId)]
+  );
+  const rows = r.rows.map((row) => row.data);
+  console.log(rows); // remove once it works
+  return rows;
 }
 
 async function getProductReviews(productId) {
