@@ -54,8 +54,6 @@ function buildReviewCard(review) {
   const id = review.reviewId ?? review.reviewID ?? review.reviewid ?? review.review_id ?? review.id;
   const productName = review.productName ?? review.productname ?? review.product_name ?? review.name;
   const reviewText = review.reviewText ?? review.reviewtext ?? review.review_text ?? review.comment;
-  const lastUpdated = review.lastUpdated ?? review.lastupdated ?? review.last_updated ??
-    review.updatedAt ?? review.updated_at;
 
   const card = document.createElement("div");
 
@@ -74,8 +72,7 @@ function buildReviewCard(review) {
   text.textContent = `Review Text: ${reviewText}`;
 
   const updated = document.createElement("p");
-  updated.textContent =
-    "Last Updated: " 
+  updated.textContent = "Last Updated: " + (review.last_updated_text || "–"); 
 
   const updateBtn = document.createElement("button");
   updateBtn.textContent = "Update";
