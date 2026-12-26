@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const dashboardController = require("../controllers/dashboardController");
-const { verifyToken } = require("../middleware/auth");
+const { verifyToken } = require("../middleware/auth"); // verify the Token
 
 function requireAdmin(req, res, next) {
   const role = req.user?.role ?? res.locals.role;
@@ -10,6 +10,6 @@ function requireAdmin(req, res, next) {
   }
   next();
 }
-
+//To get dashboard for salesOrderSummary
 router.get("/salesOrderSummary", verifyToken, requireAdmin, dashboardController.getDashboard);
 module.exports = router;
