@@ -1,5 +1,5 @@
 const dashboardModel = require("../models/dashboardModel");
-
+// Get dashboard summary data for sales orders
 async function getDashboard(req, res) {
   try {
     const rows = await dashboardModel.getSummary(req.query, req.query.groupBy || "detail");
