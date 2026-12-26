@@ -102,22 +102,7 @@ BEGIN
     END IF;
 END;
 $$ LANGUAGE plpgsql;
-
-CREATE OR REPLACE FUNCTION get_reviews(p_member_id INT)
-RETURNS TABLE (review_id INT, product_name TEXT, rating INT,
-               review_text TEXT, last_updated TIMESTAMP) AS $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM member m WHERE m.id = p_member_id) THEN
-        RAISE EXCEPTION 'Member not found.';
-    END IF;
-    RETURN QUERY
-    SELECT r.review_id, p.name::TEXT, r.rating, r.review_text, r.last_updated
-    FROM review r JOIN product p ON p.id = r.product_id
-    WHERE r.member_id = p_member_id
-    ORDER BY r.review_id DESC;
-END;
-$$ LANGUAGE plpgsql;
--- 5. get_reviews
+--5. get_reviews
 CREATE OR REPLACE FUNCTION get_reviews(p_member_id INT)
 RETURNS TABLE (review_id INT, product_name TEXT, rating INT,
                review_text TEXT, last_updated TIMESTAMP) AS $$
@@ -175,7 +160,7 @@ BEGIN
     RETURN v_new_id;
 END;
 $$ LANGUAGE plpgsql;
--- 6. get_comments
+-- 7. get_comments
 CREATE OR REPLACE FUNCTION get_comments(p_review_id INT)
 RETURNS TABLE (comment_id INT, parent_comment_id INT, member_id INT,
                username TEXT, comment_text TEXT, created_at TIMESTAMP,
@@ -200,7 +185,7 @@ BEGIN
     ORDER BY t.path;
 END;
 $$ LANGUAGE plpgsql;
--- 7. delete_comment
+-- 8. delete_comment
 CREATE OR REPLACE FUNCTION delete_comment(p_comment_id INT, p_member_id INT)
 RETURNS VOID AS $$
 BEGIN
@@ -212,7 +197,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- 8. get_sale_order_summary
+-- 9. get_sale_order_summary
 -- p_group_by: detail, all, product, category, member, gender, age_group, month
 -- p_sort: date_desc, date_asc, orders, spending, quantity
 -- NULL filter = no filtering
