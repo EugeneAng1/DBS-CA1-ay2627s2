@@ -24,7 +24,7 @@ CREATE TABLE comment (
     created_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     is_deleted        BOOLEAN NOT NULL DEFAULT FALSE
 );
-
+-- 1. get_product_reviews
 CREATE OR REPLACE FUNCTION get_product_reviews(p_product_id INT)
 RETURNS TABLE (review_id INT, member_id INT, username TEXT, rating INT,
                review_text TEXT, last_updated TIMESTAMP) AS $$
@@ -40,7 +40,7 @@ BEGIN
     ORDER BY r.last_updated DESC;
 END;
 $$ LANGUAGE plpgsql;
-
+-- 2. create_review
 CREATE OR REPLACE FUNCTION create_review(
     p_member_id INT, p_product_id INT, p_rating INT, p_review_text TEXT
 ) RETURNS INT AS $$
@@ -70,7 +70,7 @@ BEGIN
     RETURN v_id;
 END;
 $$ LANGUAGE plpgsql;
-
+-- 3. update_review
 CREATE OR REPLACE FUNCTION update_review(
     p_review_id INT,
     p_member_id INT,
@@ -92,7 +92,7 @@ BEGIN
     END IF;
 END;
 $$ LANGUAGE plpgsql;
-
+-- 4. delete_review
 CREATE OR REPLACE FUNCTION delete_review(p_review_id INT, p_member_id INT)
 RETURNS VOID AS $$
 BEGIN
@@ -117,7 +117,7 @@ BEGIN
     ORDER BY r.review_id DESC;
 END;
 $$ LANGUAGE plpgsql;
-
+-- 5. get_reviews
 CREATE OR REPLACE FUNCTION get_reviews(p_member_id INT)
 RETURNS TABLE (review_id INT, product_name TEXT, rating INT,
                review_text TEXT, last_updated TIMESTAMP) AS $$
@@ -133,6 +133,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+-- 6. create_comment
 CREATE OR REPLACE FUNCTION create_comment(
     p_review_id INT, p_member_id INT, p_comment_text TEXT,
     p_parent_comment_id INT DEFAULT NULL
@@ -174,7 +175,7 @@ BEGIN
     RETURN v_new_id;
 END;
 $$ LANGUAGE plpgsql;
-
+-- 6. get_comments
 CREATE OR REPLACE FUNCTION get_comments(p_review_id INT)
 RETURNS TABLE (comment_id INT, parent_comment_id INT, member_id INT,
                username TEXT, comment_text TEXT, created_at TIMESTAMP,
@@ -199,7 +200,7 @@ BEGIN
     ORDER BY t.path;
 END;
 $$ LANGUAGE plpgsql;
-
+-- 7. delete_comment
 CREATE OR REPLACE FUNCTION delete_comment(p_comment_id INT, p_member_id INT)
 RETURNS VOID AS $$
 BEGIN
