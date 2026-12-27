@@ -103,11 +103,17 @@ function renderTable(rows) {
 // =============================================================
 function updateStatCards(rows) {
 // TODO: Students to implement this function
+    console.log("totals from server:", rows);
+
   const set = (id, value) => (document.getElementById(id).textContent = value);
-  set("statTotalOrders", rows ? rows.total_orders : 0);
-  set("statTotalRevenue", `S$${Number(rows?.total_amount || 0).toFixed(2)}`);
-  set("statTotalCustomers", rows ? rows.total_customers : 0);
-  set("statAvgOrder", `S$${Number(rows?.avg_order_value || 0).toFixed(2)}`);
+  const money = (n) => `S$${Number(n || 0).toFixed(2)}`;
+
+  set("statTotalOrders", rows?.totalOrders ?? rows?.rows_orders ?? 0);
+  const revenue = rows?.totalRevenue ?? rows?.totalSales ?? rows?.totalAmount ?? rows?.revenue;
+  if (revenue === undefined) alert(JSON.stringify(rows));
+  set("statTotalRevenue", money(revenue));
+  set("statTotalCustomers", rows?.totalCustomers ?? 0);
+  set("statAvgOrder", money(rows?.avgOrderValue ?? rows?.avg_order_value));
 }
 
 function clearTable() {
