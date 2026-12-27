@@ -73,7 +73,7 @@ function buildReviewCard(review) {
   text.textContent = `Review Text: ${reviewText}`;
 
   const updated = document.createElement("p");
-  updated.textContent = "Last Updated: " + JSON.stringify(lastUpdated);
+  updated.textContent = "Last Updated: " + new Date(lastUpdated).toLocaleString("en-US");
 
   const updateBtn = document.createElement("button");
   updateBtn.textContent = "Update";
