@@ -73,7 +73,7 @@ function buildReviewCard(review) {
   text.textContent = `Review Text: ${reviewText}`;
 
   const updated = document.createElement("p");
-updated.textContent = "Last Updated: " + JSON.stringify(lastUpdated);
+  updated.textContent = "Last Updated: " + JSON.stringify(lastUpdated);
 
   const updateBtn = document.createElement("button");
   updateBtn.textContent = "Update";
@@ -87,7 +87,7 @@ updated.textContent = "Last Updated: " + JSON.stringify(lastUpdated);
     window.location.href = `/review/delete/?reviewId=${id}`;
   });
 
-  card.append(heading, product, rating, text, updated, updateBtn, deleteBtn);
+  card.append(heading, product, rating, text, updated, updateBtn, "\u00A0\u00A0\u00A0", deleteBtn);
 
   card.appendChild(document.createElement("hr"));
   return card;
