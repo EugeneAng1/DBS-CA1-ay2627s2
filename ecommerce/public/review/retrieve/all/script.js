@@ -66,8 +66,13 @@ function buildReviewCard(review) {
   product.textContent = `Product Name: ${productName}`;
 
   const rating = document.createElement("p");
-  rating.textContent =
-    "Rating: " + "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+  rating.textContent = "Rating: ";
+
+  const stars = document.createElement("span");
+  stars.className = "stars";
+  stars.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+
+  rating.appendChild(stars);
 
   const text = document.createElement("p");
   text.textContent = `Review Text: ${reviewText}`;
