@@ -53,6 +53,11 @@ This is the website for delete review:
 **Delete Review:** http://localhost:3000/review/delete/
 
 For dashboard, you need to filter the date from 01/01/2020 to 12/31/2026.
+For Sort, you need to support sorting latest order date, largest numbers of orders or highest spending.
+Filter to filter based on gender, product type, age group and date.
+Retrieve summarized data via aggregation and grouping (e.g product sales volume,
+or top-selling products, or average order value per member, or total spending per
+age group etc). 
 
 Summarise of products should be found under here 
 admin/dashboard/salesOrderSummary/ and export it in csv in the excel sheet.
