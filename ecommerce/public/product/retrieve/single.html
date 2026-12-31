@@ -46,7 +46,7 @@ async function load() {
       <td>S$${parseFloat(p.unitPrice).toFixed(2)}</td>
       <td>${esc(p.country)}</td>
       <td>${esc(p.productType)}</td>
-      <td><img src="${esc(p.imageUrl).replace(/"/g, "&quot;")}" alt="" width="100"></td>
+      <td><img src="${esc(p.imageUrl || "").replace(/"/g, "&quot;")}" alt="" width="100" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'product-image-placeholder',textContent:'🍶'}))"></td>
      <td>${new Date().toLocaleString()}</td>
     </tr>
   </table>
