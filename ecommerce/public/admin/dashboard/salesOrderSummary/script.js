@@ -45,7 +45,7 @@ const val = (id) => document.getElementById(id).value;
     productType: val("productCategory"),
     gender: val("genderFilter"),
     status: val("statusFilter"),
-    sort: val("sortBy") === "order_date" ? "date_desc" : val("sortBy"),
+    sort: "date_desc",
   });
 
   try {
@@ -55,7 +55,18 @@ const val = (id) => document.getElementById(id).value;
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.message || "Failed to load data");
 
-    message.className = "message hidden";
+        message.className = "message hidden";
+
+    if (val("sortBy") === "total_amount") {
+      data.rows.sort((a, b) => b.totalAmount - a.totalAmount);
+    }
+    if (val("sortBy") === "customer_name") {
+      data.rows.sort((a, b) => String(a.customerName).localeCompare(String(b.customerName)));
+    }
+    if (val("sortBy") === "status") {
+      data.rows.sort((a, b) => String(a.status).localeCompare(String(b.status)));
+    }
+
     renderTable(data.rows);
     updateStatCards(data.totals);
   } catch (err) {
