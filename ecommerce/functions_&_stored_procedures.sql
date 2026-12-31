@@ -1,5 +1,6 @@
 -- run separately in psql 
 -- 1. create_review
+/* Create_Review to create review for ProductId, Rating and ReviewText */
 CREATE OR REPLACE FUNCTION create_review(
     p_member_id INT, p_product_id INT, p_rating INT, p_review_text TEXT
 ) RETURNS INT AS $$
@@ -31,6 +32,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- 2. update_review
+/* Update_Review we need for Review Id, Rating, ReviewText */
 CREATE OR REPLACE FUNCTION update_review(
     p_review_id INT,
     p_member_id INT,
@@ -54,6 +56,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- 3. delete_review
+/* delete_review need review_id */
 CREATE OR REPLACE FUNCTION delete_review(p_review_id INT, p_member_id INT)
 RETURNS VOID AS $$
 BEGIN
@@ -65,6 +68,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- 4. get_reviews
+/* get_reviews you need review_id, product name, rating, review text, last updated */
 CREATE OR REPLACE FUNCTION get_reviews(p_member_id INT)
 RETURNS TABLE (review_id INT, product_name TEXT, rating INT,
                review_text TEXT, last_updated TIMESTAMP) AS $$
@@ -81,6 +85,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- 5. create_comment
+/* create_comment you need to comment_text */
 CREATE OR REPLACE FUNCTION create_comment(
     p_review_id INT, p_member_id INT, p_comment_text TEXT,
     p_parent_comment_id INT DEFAULT NULL
