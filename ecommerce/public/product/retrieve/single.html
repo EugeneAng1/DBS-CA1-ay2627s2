@@ -47,7 +47,7 @@ async function load() {
       <td>${esc(p.country)}</td>
       <td>${esc(p.productType)}</td>
       <td><img src="${esc(p.imageUrl || "").replace(/"/g, "&quot;")}" alt="" width="100" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'product-image-placeholder',textContent:'🍶'}))"></td>
-     <td>${new Date().toLocaleString()}</td>
+     <td>${new Date().toLocaleString("en-GB", { hour12: true })}</td>
     </tr>
   </table>
   <h1 style="text-align:center">Reviews For this Product</h1>
@@ -77,7 +77,7 @@ async function loadReviews() {
 
       return `
       <div style="max-width:480px; margin:0 auto 24px; text-align:left;">
-        <p style="margin:6px 0;"> Member Username: ${esc(username)}</p>
+        <p style="margin:6px 0;"> <b>Member Username: ${esc(username)}</b></p>
         <p style="margin:6px 0;">Rating: <span style="color:#f5b900;">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</span></p>
         <p style="margin:6px 0;">Review Text: ${esc(r.reviewText)}</p>
         <p style="margin:6px 0 12px;">Last Updated: ${esc(new Date().toLocaleString())}</p>
