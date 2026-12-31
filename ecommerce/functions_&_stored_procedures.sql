@@ -184,8 +184,9 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- 9. get_sale_order_summary
--- p_group_by: detail, all, product, category, member, gender, age_group, month
--- p_sort: date_desc, date_asc, orders, spending, quantity
+-- user-define function
+-- p_group_by: detail, all, product, category, member, gender, age_group, month to group
+-- p_sort: date_desc, date_asc, orders, spending, quantity to sort accordingly
 -- NULL filter = no filtering
 CREATE OR REPLACE FUNCTION get_sale_order_summary(
     p_start_date DATE DEFAULT NULL,
