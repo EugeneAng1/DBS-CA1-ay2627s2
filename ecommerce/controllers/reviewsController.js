@@ -1,5 +1,6 @@
 const reviewModel = require("../models/reviewsModel"); // must match your actual filename
 
+//To get all the reviews 
 async function getReviews(req, res) {
   try {
     res.json(await reviewModel.getReviews(req.user.id));
@@ -7,7 +8,7 @@ async function getReviews(req, res) {
     res.status(400).json({ success: false, message: err.message });
   }
 }
-
+//To get reviews for single product but not necessary
 async function getProductReviews(req, res) {
   try {
     const reviews = await reviewModel.getProductReviews(req.params.productId, req.user.id);
@@ -16,7 +17,7 @@ async function getProductReviews(req, res) {
     res.status(400).json({ success: false, message: err.message });
   }
 }
-
+//To createReview 
 async function createReview(req, res) {
   try {
     const { productId, rating, reviewText } = req.body;
@@ -28,7 +29,7 @@ async function createReview(req, res) {
     res.status(400).json({ success: false, message: err.message });
   }
 }
-
+//To updateReview
 async function updateReview(req, res) {
   try {
     const { rating, reviewText } = req.body;
@@ -40,7 +41,7 @@ async function updateReview(req, res) {
     res.status(400).json({ success: false, message: err.message });
   }
 }
-
+//To deleteReview
 async function deleteReview(req, res) {
   try {
     await reviewModel.deleteReview({ memberId: req.user.id, reviewId: req.params.reviewId });
