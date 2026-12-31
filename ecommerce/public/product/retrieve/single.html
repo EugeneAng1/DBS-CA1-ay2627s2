@@ -68,12 +68,19 @@ async function loadReviews() {
 
     box.innerHTML = (data.reviews || []).map((r) => {
       const stars = Math.min(5, Math.max(0, Number(r.rating) || 0));
+      const username =
+        r.memberUsername ??
+        r.member_username ??
+        r.username ??
+        r.member?.username ??
+        "";
+
       return `
       <div style="max-width:480px; margin:0 auto 24px; text-align:left;">
-        <p style="margin:6px 0;"> Member Username: ${esc(r.memberUsername || "")}</p>
-        <p style="margin:6px 0;">Rating: ${"★".repeat(stars)}${"☆".repeat(5 - stars)}</p>
+        <p style="margin:6px 0;"> Member Username: ${esc(username)}</p>
+        <p style="margin:6px 0;">Rating: <span style="color:#f5b900;">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</span></p>
         <p style="margin:6px 0;">Review Text: ${esc(r.reviewText)}</p>
-        <p style="margin:6px 0 12px;">Last Updated: ${new Date().toLocaleString()}</p>
+        <p style="margin:6px 0 12px;">Last Updated: ${esc(new Date().toLocaleString())}</p>
         ${(r.comments || []).map((c) => `
           <p style="margin:6px 0 6px 24px;">↳ ${esc(c.commentText)}
             <button onclick="deleteComment(${c.id})">Delete</button></p>`).join("")}
